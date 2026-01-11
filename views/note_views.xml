@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tp_note_tree" model="ir.ui.view">
+        <field name="name">tp.note.tree</field>
+        <field name="model">tp.note</field>
+        <field name="arch" type="xml">
+            <tree string="Liste des Notes">
+                <field name="student_name"/>
+                <field name="matiere"/>
+                <field name="note"/>
+                <field name="statut"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_tp_note" model="ir.actions.act_window">
+        <field name="name">Gestion des Notes</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">tp.note</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_tp_notes_root" name="Gestion Notes" sequence="10"/>
+    <menuitem id="menu_tp_notes_list" name="Notes Étudiants" parent="menu_tp_notes_root" action="action_tp_note" sequence="10"/>
+</odoo>
